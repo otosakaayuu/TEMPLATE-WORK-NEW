@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Desk — Macro × Digital Asset × TradFi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0D12;--bg2:#0D1017;--panel:#12161D;--panel2:#171C25;
+  --b:rgba(232,230,225,0.09);--bs:rgba(232,230,225,0.18);
+  --tx:#E9E7E2;--td:#8B93A3;--tf:#565D6A;
+  --am:#F0A83C;--ams:rgba(240,168,60,0.12);--amb:rgba(240,168,60,0.22);
+  --gn:#3ED598;--rd:#F0546B;--bl:#5B9CF6;--pu:#A78BFA;
+  --fd:'Space Grotesk',sans-serif;--fb:'Inter',sans-serif;--fm:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);color:var(--tx);font-family:var(--fb);font-size:14px;line-height:1.5;}
+::selection{background:var(--ams);color:var(--am);}
+a{color:var(--am);text-decoration:none;}
+
+/* TICKER */
+.ticker-wrap{background:var(--bg2);border-bottom:1px solid var(--b);overflow:hidden;white-space:nowrap;height:32px;display:flex;align-items:center;}
+.ticker{display:inline-flex;align-items:center;font-family:var(--fm);font-size:11px;color:var(--am);animation:ticker 50s linear infinite;padding-left:100%;}
+.ticker span{margin-right:48px;color:var(--td);}
+.ticker span b{color:var(--am);font-weight:600;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-100%);}}
+
+/* TOPBAR */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--b);flex-wrap:wrap;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{color:var(--am);font-size:20px;}
+.brand-name{font-family:var(--fd);font-weight:700;font-size:17px;}
+.brand-sub{font-family:var(--fm);font-size:10px;color:var(--td);letter-spacing:.06em;text-transform:uppercase;margin-top:1px;}
+.clock-block{display:flex;align-items:center;gap:8px;font-family:var(--fm);font-size:12px;color:var(--td);}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gn);box-shadow:0 0 0 0 rgba(62,213,152,.6);animation:pulse 2s ease-out infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,213,152,.5);}70%{box-shadow:0 0 0 5px rgba(62,213,152,0);}100%{box-shadow:0 0 0 0 rgba(62,213,152,0);}}
+
+/* NAV TABS */
+.nav{display:flex;gap:2px;padding:0 28px;border-bottom:1px solid var(--b);overflow-x:auto;}
+.nav::-webkit-scrollbar{height:3px;}
+.nav::-webkit-scrollbar-track{background:transparent;}
+.nav::-webkit-scrollbar-thumb{background:var(--b);}
+.ntab{background:none;border:none;color:var(--td);font-family:var(--fm);font-size:11px;letter-spacing:.05em;padding:12px 14px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;}
+.ntab:hover{color:var(--tx);}
+.ntab.active{color:var(--am);border-bottom-color:var(--am);}
+
+/* MAIN */
+main{padding:32px 28px 80px;max-width:1200px;margin:0 auto;}
+.panel{display:none;animation:fi .3s ease;}
+.panel.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+
+/* TYPOGRAPHY */
+.ey{font-family:var(--fm);font-size:10px;letter-spacing:.1em;color:var(--am);text-transform:uppercase;margin-bottom:8px;}
+h1{font-family:var(--fd);font-weight:700;font-size:clamp(24px,4vw,38px);line-height:1.1;margin-bottom:12px;}
+h2{font-family:var(--fd);font-weight:600;font-size:18px;margin-bottom:14px;}
+h3{font-family:var(--fd);font-weight:600;font-size:14px;margin-bottom:8px;}
+.lead{color:var(--td);font-size:14px;line-height:1.6;max-width:640px;margin-bottom:28px;}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
+@media(max-width:768px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+
+/* CARDS */
+.card{background:var(--panel);border:1px solid var(--b);border-radius:6px;padding:16px 18px;transition:border-color .15s;}
+.card:hover{border-color:var(--bs);}
+.card.am{border-color:var(--amb);}
+.card-t{font-family:var(--fd);font-weight:500;font-size:13px;margin-bottom:10px;color:var(--tx);}
+
+/* ROWS */
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--b);font-size:12px;color:var(--td);}
+.row:last-child{border-bottom:none;}
+.row span:first-child{flex:1;}
+
+/* BADGES */
+.badge{display:inline-block;font-family:var(--fm);font-size:10px;padding:2px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;}
+.t1{background:rgba(62,213,152,.12);color:var(--gn);}
+.t2{background:rgba(240,168,60,.12);color:var(--am);}
+.t3{background:rgba(139,147,163,.12);color:var(--td);}
+.tx{background:rgba(240,84,107,.12);color:var(--rd);}
+.tb{background:rgba(91,156,246,.12);color:var(--bl);}
+.tp{background:rgba(167,139,250,.12);color:var(--pu);}
+.up{color:var(--gn);font-weight:500;}
+.dn{color:var(--rd);font-weight:500;}
+.mx{color:var(--am);font-weight:500;}
+
+/* COUNTDOWN */
+.countdown{background:var(--panel);border:1px solid var(--b);border-radius:6px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px;}
+.cd-label{font-family:var(--fm);font-size:10px;color:var(--td);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.cd-name{font-family:var(--fd);font-weight:600;font-size:19px;}
+.cd-days{font-family:var(--fm);font-size:38px;font-weight:600;color:var(--am);line-height:1;}
+.cd-dl{font-family:var(--fm);font-size:10px;color:var(--td);text-align:right;margin-top:3px;}
+
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:28px;}
+.stat{background:var(--panel);border:1px solid var(--b);border-radius:6px;padding:16px 18px;}
+.stat-l{font-family:var(--fm);font-size:10px;color:var(--td);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;}
+.stat-v{font-family:var(--fd);font-weight:600;font-size:18px;margin-bottom:2px;}
+.stat-s{font-family:var(--fm);font-size:12px;color:var(--am);}
+
+/* SIGNAL SCORE */
+.signal-box{background:var(--panel);border:1px solid var(--b);border-radius:6px;padding:20px 22px;margin-bottom:24px;}
+.signal-title{font-family:var(--fd);font-weight:600;font-size:16px;margin-bottom:14px;}
+.signal-scale{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:10px 0;}
+.signal-scale div{flex:1;}
+.sc1{background:#F0546B;}.sc2{background:#E07545;}.sc3{background:#BA7517;}.sc4{background:#8BAF5C;}.sc5{background:#3ED598;}
+.score-labels{display:flex;justify-content:space-between;font-family:var(--fm);font-size:10px;color:var(--td);margin-top:4px;}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:24px;}
+.tbl th{text-align:left;font-family:var(--fm);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--td);padding:9px 12px;border-bottom:1px solid var(--bs);}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--b);color:var(--tx);}
+.tbl tr:hover td{background:rgba(255,255,255,.012);}
+.tbl td.mono{font-family:var(--fm);color:var(--td);font-size:11px;}
+
+/* CHECKLIST */
+.cl{list-style:none;}
+.cl li{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-bottom:1px solid var(--b);font-size:13px;line-height:1.5;}
+.cl li:last-child{border-bottom:none;}
+.cl input[type=checkbox]{appearance:none;width:16px;height:16px;min-width:16px;border:1.5px solid var(--bs);border-radius:3px;margin-top:2px;cursor:pointer;position:relative;background:var(--panel);transition:all .12s;}
+.cl input[type=checkbox]:checked{background:var(--am);border-color:var(--am);}
+.cl input[type=checkbox]:checked::after{content:'';position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg);}
+.cl label{cursor:pointer;color:var(--tx);}
+.cl li.done label{color:var(--tf);text-decoration:line-through;}
+.prog-wrap{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--b);border-radius:6px;padding:12px 16px;margin-bottom:16px;}
+.prog-bg{flex:1;height:5px;background:var(--panel2);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--am);width:0%;transition:width .3s ease;border-radius:3px;}
+.prog-txt{font-family:var(--fm);font-size:11px;color:var(--td);white-space:nowrap;}
+
+/* SUBTABS */
+.stabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.stab{background:var(--panel);border:1px solid var(--b);color:var(--td);font-family:var(--fm);font-size:11px;padding:8px 14px;border-radius:4px;cursor:pointer;transition:all .15s;}
+.stab:hover{border-color:var(--bs);color:var(--tx);}
+.stab.active{background:var(--ams);border-color:var(--amb);color:var(--am);}
+.spanel{display:none;}.spanel.active{display:block;animation:fi .25s ease;}
+
+/* CODE BLOCK */
+.code{background:var(--panel);border:1px solid var(--b);border-radius:6px;padding:16px 18px;font-family:var(--fm);font-size:12px;line-height:1.8;color:var(--td);white-space:pre-wrap;margin-bottom:16px;}
+.code .hi{color:var(--am);font-weight:600;}
+.code .hg{color:var(--gn);}
+
+/* TOOLS */
+.tool-group{margin-bottom:20px;}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
+.pill{background:var(--panel2);border:1px solid var(--b);border-radius:4px;padding:5px 12px;font-family:var(--fm);font-size:11px;color:var(--td);}
+
+/* TIMELINE */
+.tl{padding-left:18px;border-left:1.5px solid var(--b);}
+.tl-item{position:relative;padding-left:14px;margin-bottom:12px;}
+.tl-item::before{content:'';position:absolute;left:-19px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--b);border:1.5px solid var(--bs);}
+.tl-item.on::before{background:var(--am);border-color:var(--am);}
+.tl-item.hot::before{background:var(--rd);border-color:var(--rd);}
+.tl-t{font-family:var(--fm);font-size:11px;color:var(--am);margin-bottom:2px;}
+.tl-main{font-size:13px;font-weight:500;color:var(--tx);}
+.tl-sub{font-size:11px;color:var(--td);margin-top:2px;}
+
+/* CAL GRID */
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:24px;}
+.cal-c{background:var(--panel);border:1px solid var(--b);border-radius:6px;padding:12px 14px;}
+.cal-d{font-family:var(--fm);font-size:10px;color:var(--am);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;}
+.cal-t{font-size:12px;color:var(--td);line-height:1.4;}
+
+/* FOCUS NOTE */
+.focus{background:var(--ams);border:1px solid var(--amb);border-radius:6px;padding:14px 18px;font-size:13px;line-height:1.6;margin-bottom:20px;}
+.focus b{color:var(--am);}
+
+/* FRED TABLE */
+#fred-search{width:100%;padding:9px 14px;border-radius:5px;border:1px solid var(--bs);background:var(--panel);color:var(--tx);font-family:var(--fb);font-size:13px;margin-bottom:14px;outline:none;}
+#fred-search:focus{border-color:var(--am);}
+.ftier{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+.fbtn{padding:4px 12px;border-radius:12px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid var(--b);background:var(--panel);color:var(--td);transition:all .12s;}
+.fbtn:hover{border-color:var(--bs);color:var(--tx);}
+.fbtn.on{background:var(--tx);color:var(--bg);border-color:var(--tx);}
+.fcode{font-family:var(--fm);font-size:11px;font-weight:600;background:var(--panel2);padding:2px 8px;border-radius:3px;cursor:pointer;color:var(--am);}
+.fcode:hover{background:var(--ams);}
+.fcnt{font-size:11px;color:var(--td);margin-bottom:8px;}
+
+/* SCORE CARD */
+.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.sc-card{background:var(--panel2);border:1px solid var(--b);border-radius:5px;padding:10px 12px;}
+.sc-label{font-size:10px;color:var(--td);font-family:var(--fm);margin-bottom:3px;}
+.sc-val{font-family:var(--fd);font-weight:600;font-size:13px;}
+.sc-note{font-size:10px;color:var(--td);margin-top:2px;}
+
+/* LISTING SCORE */
+.score-meter{display:flex;gap:4px;margin:8px 0;}
+.score-meter div{flex:1;height:6px;border-radius:3px;background:var(--panel2);}
+.score-meter div.filled-am{background:var(--am);}
+.score-meter div.filled-gn{background:var(--gn);}
+.score-meter div.filled-rd{background:var(--rd);}
+
+/* FOOTER */
+footer{text-align:center;font-family:var(--fm);font-size:10px;color:var(--tf);padding:24px;border-top:1px solid var(--b);letter-spacing:.06em;}
+
+/* GRADE BADGE */
+.grade{display:inline-block;font-family:var(--fd);font-weight:700;font-size:15px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.gA{background:rgba(62,213,152,.18);color:var(--gn);}
+.gB{background:rgba(240,168,60,.18);color:var(--am);}
+.gC{background:rgba(91,156,246,.18);color:var(--bl);}
+.gD{background:rgba(240,84,107,.18);color:var(--rd);}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap"><div class="ticker" id="ticker"></div></div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">◈</div>
+    <div>
+      <div class="brand-name">Research Desk</div>
+      <div class="brand-sub">Macro · Digital Asset · TradFi · CEX Edition</div>
+    </div>
+  </div>
+  <div class="clock-block">
+    <div class="dot"></div>
+    <span id="clock">--:--:--</span>
+    <span id="datebox"></span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="ntab active" data-t="home">HOME</button>
+  <button class="ntab" data-t="sop">DAILY SOP</button>
+  <button class="ntab" data-t="calendar">KALENDER</button>
+  <button class="ntab" data-t="reports">REPORT</button>
+  <button class="ntab" data-t="listing">LISTING</button>
+  <button class="ntab" data-t="performance">PERFORMANCE</button>
+  <button class="ntab" data-t="community">COMMUNITY</button>
+  <button class="ntab" data-t="ask">ASK SESSION</button>
+  <button class="ntab" data-t="fred">FRED CODES</button>
+  <button class="ntab" data-t="tools">TOOLS</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════ HOME ═══════════════════ -->
+<section id="home" class="panel active">
+  <div class="ey">Dashboard</div>
+  <h1>Research Desk</h1>
+  <p class="lead">Macro × Digital Asset × TradFi — institutional-grade research untuk CEX. Semua indikator, template, dan framework dalam satu workspace.</p>
+
+  <div class="countdown">
+    <div>
+      <div class="cd-label">Event terdekat</div>
+      <div class="cd-name" id="hero-event">Memuat…</div>
+    </div>
+    <div style="text-align:right">
+      <div class="cd-days" id="hero-days">—</div>
+      <div class="cd-dl">hari lagi</div>
+    </div>
+  </div>
+
+  <div class="stat-grid" id="stat-grid"></div>
+
+  <div class="focus" id="focus-note"></div>
+
+  <!-- NET LIQUIDITY FORMULA -->
+  <div class="ey" style="margin-top:24px">Formula inti — pantau tiap minggu</div>
+  <div class="g3">
+    <div class="card am">
+      <div class="card-t">Net Liquidity</div>
+      <div style="font-family:var(--fm);font-size:13px;color:var(--am);margin-bottom:8px">WALCL − (WTREGEN + RRPONTSYD)</div>
+      <div class="row"><span>Naik = </span><span class="up">Bullish BTC</span></div>
+      <div class="row"><span>Turun = </span><span class="dn">Bearish BTC</span></div>
+      <div class="row"><span>Sumber</span><span class="badge t3">FRED Weekly</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t">Tier 1 — pantau tiap minggu</div>
+      <div class="row"><span>WALCL Fed Balance Sheet</span><span class="badge t1">↑Bull</span></div>
+      <div class="row"><span>WTREGEN TGA Balance</span><span class="badge tx">↓Bull</span></div>
+      <div class="row"><span>RRPONTSYD ON RRP</span><span class="badge tx">↓Bull</span></div>
+      <div class="row"><span>DFII10 Real Yield</span><span class="badge t1">↓Bull</span></div>
+      <div class="row"><span>BAMLH0A0HYM2 HY Spread</span><span class="badge t1">↓Bull</span></div>
+      <div class="row"><span>DTWEXBGS TWI Dollar</span><span class="badge t1">↓Bull</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t">Signal Score — Manual Entry</div>
+      <div class="signal-scale"><div class="sc1"></div><div class="sc2"></div><div class="sc3"></div><div class="sc4"></div><div class="sc5"></div></div>
+      <div class="score-labels"><span>Strong Bear −10</span><span>Neutral 0</span><span>Strong Bull +10</span></div>
+      <div style="margin-top:10px">
+        <div class="row"><span>+7 to +10</span><span class="up">Strong Bullish</span></div>
+        <div class="row"><span>+3 to +6</span><span class="up">Mild Bullish</span></div>
+        <div class="row"><span>−2 to +2</span><span class="mx">Neutral</span></div>
+        <div class="row"><span>−3 to −6</span><span class="dn">Mild Bearish</span></div>
+        <div class="row"><span>−7 to −10</span><span class="dn">Strong Bearish</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MACRO REGIME -->
+  <div class="ey" style="margin-top:8px">Macro Regime Framework — update quarterly</div>
+  <div class="g4">
+    <div class="card"><div class="card-t" style="color:var(--gn)">Goldilocks ✦</div><div style="font-size:11px;color:var(--td)">Growth naik + Inflasi turun. Kondisi terbaik. BTC bull run, risk-on semua aset.</div></div>
+    <div class="card"><div class="card-t" style="color:var(--am)">Reflation</div><div style="font-size:11px;color:var(--td)">Growth naik + Inflasi naik. BTC ok tapi volatil. Fed mulai ketat.</div></div>
+    <div class="card"><div class="card-t" style="color:var(--bl)">Deflation</div><div style="font-size:11px;color:var(--td)">Growth turun + Inflasi turun. BTC mixed. Fed pivot signal kuat.</div></div>
+    <div class="card"><div class="card-t" style="color:var(--rd)">Stagflasi ⚠</div><div style="font-size:11px;color:var(--td)">Growth turun + Inflasi naik. Worst case. Fed terjebak. 2025 = regime ini.</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ DAILY SOP ═══════════════════ -->
+<section id="sop" class="panel">
+  <div class="ey">Standard Operating Procedure</div>
+  <h2>Daily Workflow — Senin s/d Jumat</h2>
+  <p class="lead">Timeline jam per jam. Ikuti setiap hari untuk konsistensi yang membangun reputasi analyst.</p>
+
+  <div class="g2">
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-t" style="color:var(--am)">🌅 Pagi — 07.00–09.00</div>
+        <div class="tl">
+          <div class="tl-item on"><div class="tl-t">07.00 — 15 menit</div><div class="tl-main">Overnight scan</div><div class="tl-sub">BTC/ETH movement overnight · Funding rate · Liquidation besar · Flash news</div></div>
+          <div class="tl-item on"><div class="tl-t">07.15 — 15 menit</div><div class="tl-main">Macro pulse check</div><div class="tl-sub">FRED: WALCL, TGA, RRP update · DFII10 real yield · DGS10 · DXY/TWI direction</div></div>
+          <div class="tl-item on"><div class="tl-t">07.30 — 20 menit</div><div class="tl-main">News aggregation</div><div class="tl-sub">CoinDesk · The Block · Bloomberg Crypto · CryptoPanic · Regulatory scan</div></div>
+          <div class="tl-item hot"><div class="tl-t">08.00 — WAJIB</div><div class="tl-main">Daily BTC Brief → Telegram + Discord</div><div class="tl-sub">Harga + key levels + 1 macro context + mood market + link report</div></div>
+          <div class="tl-item on"><div class="tl-t">08.30</div><div class="tl-main">X morning post</div><div class="tl-sub">Insight terbaik dari morning scan. Chart atau data point yang menarik.</div></div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-t" style="color:var(--am)">☀️ Siang — 09.00–15.00</div>
+        <div class="tl">
+          <div class="tl-item on"><div class="tl-t">09.00–12.00</div><div class="tl-main">Deep research block</div><div class="tl-sub">Kerjakan report sesuai jadwal (weekly/monthly/quarterly) · Listing due diligence · Data pull FRED, Glassnode, CryptoQuant</div></div>
+          <div class="tl-item on"><div class="tl-t">12.00</div><div class="tl-main">Midday market check</div><div class="tl-sub">BTC vs S/R · Exchange netflow update · Funding rate change · Derivatives positioning</div></div>
+          <div class="tl-item on"><div class="tl-t">13.00</div><div class="tl-main">Community engagement</div><div class="tl-sub">Reply pertanyaan Discord/Telegram · Share 1 education insight · Flag Q untuk Ask Session</div></div>
+          <div class="tl-item on"><div class="tl-t">14.00 — Conditional</div><div class="tl-main">Event-driven response</div><div class="tl-sub">Jika ada CPI/NFP/FOMC/breaking news → prioritas publish dalam 30 menit</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-t" style="color:var(--am)">🌆 Sore — 15.00–18.00</div>
+        <div class="tl">
+          <div class="tl-item on"><div class="tl-t">15.00</div><div class="tl-main">US market open monitoring</div><div class="tl-sub">Equity open vs crypto · DXY reaction · Sector rotation signal · VIX</div></div>
+          <div class="tl-item on"><div class="tl-t">16.00</div><div class="tl-main">X afternoon post/thread</div><div class="tl-sub">Chart breakdown · Education · Data analysis dari riset pagi</div></div>
+          <div class="tl-item hot"><div class="tl-t">17.00 — Ask Session day</div><div class="tl-main">Live Ask Session (Selasa & Kamis)</div><div class="tl-sub">Telegram Voice / Discord Stage · 60 menit · Jawab pertanyaan market</div></div>
+          <div class="tl-item on"><div class="tl-t">Jumat 12.00</div><div class="tl-main">Weekly Report → Substack + Community</div><div class="tl-sub">Publish report mingguan + share link ke semua channel</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-t" style="color:var(--am)">🌙 Malam — 20.00–22.00</div>
+        <div class="tl">
+          <div class="tl-item on"><div class="tl-t">20.00</div><div class="tl-main">US session mid-check</div><div class="tl-sub">BTC NY session movement · Fed speaker recap · Bond market close</div></div>
+          <div class="tl-item on"><div class="tl-t">21.00</div><div class="tl-main">Prepare konten besok</div><div class="tl-sub">Economic calendar besok · Chart siap · Thread outline</div></div>
+          <div class="tl-item on"><div class="tl-t">22.00</div><div class="tl-main">EOD community update + alert set</div><div class="tl-sub">Update Telegram EOD · Set TradingView alert untuk overnight key levels</div></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="card-t">Breaking News — Kecepatan Publikasi</div>
+        <div class="row"><span>FOMC decision + BTC crash/pump &gt;10%</span><span class="badge tx">15 menit</span></div>
+        <div class="row"><span>CPI/NFP surprise + ETF news besar</span><span class="badge t2">30 menit</span></div>
+        <div class="row"><span>Powell speech + major hack</span><span class="badge t2">1 jam</span></div>
+        <div class="row"><span>PMI/JOLTS/minor regulatory</span><span class="badge t3">Besok ok</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ KALENDER ═══════════════════ -->
+<section id="calendar" class="panel">
+  <div class="ey">Siklus Data Tahunan</div>
+  <h2>Kalender Rilis Data — Auto-Calculate 2026</h2>
+  <p class="lead">Tanggal berulang dihitung otomatis. FOMC 2026 pakai tanggal resmi. Selalu cross-check ke sumber primer sebelum publish.</p>
+
+  <div class="ey">Macro & TradFi</div>
+  <table class="tbl">
+    <thead><tr><th>Data</th><th>Frekuensi</th><th>Pola Rilis</th><th>FRED Code</th><th>Sumber</th></tr></thead>
+    <tbody>
+      <tr><td>Initial Jobless Claims</td><td><span class="badge t1">Weekly</span></td><td class="mono">Tiap Kamis</td><td class="mono fcode" title="klik copy" onclick="cp('ICSA')">ICSA</td><td class="mono">FRED / BLS</td></tr>
+      <tr><td>Fed Balance Sheet (WALCL)</td><td><span class="badge t1">Weekly</span></td><td class="mono">Tiap Kamis</td><td class="mono fcode" onclick="cp('WALCL')">WALCL</td><td class="mono">FRED</td></tr>
+      <tr><td>TGA Balance</td><td><span class="badge t1">Weekly</span></td><td class="mono">Tiap Kamis</td><td class="mono fcode" onclick="cp('WTREGEN')">WTREGEN</td><td class="mono">FRED</td></tr>
+      <tr><td>ON RRP</td><td><span class="badge t1">Daily</span></td><td class="mono">Setiap hari kerja</td><td class="mono fcode" onclick="cp('RRPONTSYD')">RRPONTSYD</td><td class="mono">FRED</td></tr>
+      <tr><td>Non-Farm Payrolls (NFP)</td><td><span class="badge t2">Monthly</span></td><td class="mono">Jumat pertama</td><td class="mono fcode" onclick="cp('PAYEMS')">PAYEMS</td><td class="mono">BLS</td></tr>
+      <tr><td>CPI</td><td><span class="badge t2">Monthly</span></td><td class="mono">~tgl 10–13</td><td class="mono fcode" onclick="cp('CPIAUCSL')">CPIAUCSL</td><td class="mono">FRED / BLS</td></tr>
+      <tr><td>Core CPI</td><td><span class="badge t2">Monthly</span></td><td class="mono">~tgl 10–13</td><td class="mono fcode" onclick="cp('CPILFESL')">CPILFESL</td><td class="mono">FRED</td></tr>
+      <tr><td>PPI Final Demand</td><td><span class="badge t2">Monthly</span></td><td class="mono">~tgl 13–18</td><td class="mono fcode" onclick="cp('PPIFIS')">PPIFIS</td><td class="mono">FRED</td></tr>
+      <tr><td>Core PCE (Fed target)</td><td><span class="badge t2">Monthly</span></td><td class="mono">Akhir bulan</td><td class="mono fcode" onclick="cp('PCEPILFE')">PCEPILFE</td><td class="mono">FRED</td></tr>
+      <tr><td>ISM Manufacturing PMI</td><td><span class="badge t2">Monthly</span></td><td class="mono">Hari kerja pertama</td><td class="mono fcode" onclick="cp('NAPM')">NAPM</td><td class="mono">ISM / LSEG</td></tr>
+      <tr><td>JOLTS Job Openings</td><td><span class="badge t2">Monthly</span></td><td class="mono">~tgl 7–10 (lag 1 bln)</td><td class="mono fcode" onclick="cp('JTSJOL')">JTSJOL</td><td class="mono">FRED / BLS</td></tr>
+      <tr><td>UMich Consumer Sentiment</td><td><span class="badge t2">Monthly</span></td><td class="mono">Jumat ke-2</td><td class="mono fcode" onclick="cp('UMCSENT')">UMCSENT</td><td class="mono">FRED</td></tr>
+      <tr><td>GDP Advance Estimate</td><td><span class="badge tb">Quarterly</span></td><td class="mono">Jan / Apr / Jul / Okt</td><td class="mono fcode" onclick="cp('GDP')">GDP</td><td class="mono">BEA</td></tr>
+      <tr><td>Treasury Refunding Announcement</td><td><span class="badge tb">Quarterly</span></td><td class="mono">Feb / Mei / Agu / Nov</td><td class="mono">—</td><td class="mono">US Treasury</td></tr>
+      <tr><td>FOMC Rate Decision</td><td><span class="badge tb">8×/thn</span></td><td class="mono" id="fomc-list">memuat…</td><td class="mono fcode" onclick="cp('FEDFUNDS')">FEDFUNDS</td><td class="mono">Fed / CME</td></tr>
+      <tr><td>Jackson Hole Symposium</td><td><span class="badge t3">Annual</span></td><td class="mono">Akhir Agustus</td><td class="mono">—</td><td class="mono">Federal Reserve</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ey">Crypto & On-Chain</div>
+  <table class="tbl">
+    <thead><tr><th>Data</th><th>Frekuensi</th><th>Pola</th><th>Sumber</th></tr></thead>
+    <tbody>
+      <tr><td>BTC/ETH Exchange Netflow</td><td><span class="badge t1">Daily/Weekly</span></td><td class="mono">Real-time</td><td class="mono">CryptoQuant · Glassnode</td></tr>
+      <tr><td>Funding Rate & Open Interest</td><td><span class="badge t1">Daily</span></td><td class="mono">Real-time</td><td class="mono">Coinglass</td></tr>
+      <tr><td>Stablecoin Supply (USDT+USDC)</td><td><span class="badge t1">Daily/Weekly</span></td><td class="mono">Real-time</td><td class="mono">DefiLlama · Artemis</td></tr>
+      <tr><td>BTC ETF Flows</td><td><span class="badge t1">Daily</span></td><td class="mono">Hari kerja</td><td class="mono">Farside.co.uk</td></tr>
+      <tr><td>Weekly Options Expiry</td><td><span class="badge t1">Weekly</span></td><td class="mono">Tiap Jumat</td><td class="mono">Coinglass · Laevitas</td></tr>
+      <tr><td>Monthly Options Expiry</td><td><span class="badge t2">Monthly</span></td><td class="mono">Jumat terakhir bulan</td><td class="mono">Coinglass</td></tr>
+      <tr><td>Quarterly CME Futures Expiry</td><td><span class="badge tb">Quarterly</span></td><td class="mono">Jumat terakhir Mar/Jun/Sep/Des</td><td class="mono">CME · Coinglass</td></tr>
+      <tr><td>BTC Mining Difficulty Adjustment</td><td><span class="badge t1">~2 minggu</span></td><td class="mono">Auto (setiap 2016 blok)</td><td class="mono">mempool.space · CBECI</td></tr>
+      <tr><td>Annual State of Crypto Reports</td><td><span class="badge t3">Annual</span></td><td class="mono">Q1 setiap tahun</td><td class="mono">Messari · a16z · The Block</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ey">TradFi Earnings Season</div>
+  <table class="tbl">
+    <thead><tr><th>Periode</th><th>Kapan</th><th>Watch</th></tr></thead>
+    <tbody>
+      <tr><td>Q4/FY Earnings</td><td class="mono">Pertengahan Jan – Feb</td><td>JPM, GS, MS open duluan. Risk sentiment signal.</td></tr>
+      <tr><td>Q1 Earnings</td><td class="mono">April</td><td>Tech mega-cap (MSFT, AAPL, NVDA) untuk crypto korelasi.</td></tr>
+      <tr><td>Q2 Earnings</td><td class="mono">Juli</td><td>Mid-year sentiment check.</td></tr>
+      <tr><td>Q3 Earnings</td><td class="mono">Oktober</td><td>Earnings revision season — crypto sering ikut.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═══════════════════ REPORTS ═══════════════════ -->
+<section id="reports" class="panel">
+  <div class="ey">Checklist Interaktif</div>
+  <h2>Template Report per Timeframe</h2>
+  <p class="lead">Centang sambil kerja. Progress reset saat reload — murni buat fokus saat menyusun, bukan permanent tracker.</p>
+
+  <div class="stabs">
+    <button class="stab active" data-sub="rw">WEEKLY</button>
+    <button class="stab" data-sub="rm">MONTHLY</button>
+    <button class="stab" data-sub="rq">QUARTERLY</button>
+    <button class="stab" data-sub="ry">YEARLY</button>
+    <button class="stab" data-sub="rs">SIGNAL SCORE</button>
+  </div>
+
+  <!-- WEEKLY -->
+  <div class="spanel active" id="rw">
+    <div class="prog-wrap"><span class="prog-txt" id="pt-rw">0/0</span><div class="prog-bg"><div class="prog-fill" id="pf-rw"></div></div></div>
+    <div class="g2">
+      <div>
+        <h3>Macro & Likuiditas</h3>
+        <ul class="cl" id="cl-rw-1">
+          <li><input type=checkbox id="w1"><label for="w1">Fed Net Liquidity = WALCL − (WTREGEN + RRP). Naik/turun berapa dari minggu lalu?</label></li>
+          <li><input type=checkbox id="w2"><label for="w2">SOFR-IORB spread — negatif = normal, mendekati 0 = warning, positif/spike = stress sistem</label></li>
+          <li><input type=checkbox id="w3"><label for="w3">DFII10 Real Yield — naik atau turun? Level vs rata-rata historis?</label></li>
+          <li><input type=checkbox id="w4"><label for="w4">BAMLH0A0HYM2 HY Credit Spread — menyempit = risk-on, melebar = risk-off</label></li>
+          <li><input type=checkbox id="w5"><label for="w5">DGS10 10Y Treasury — naik cepat = bearish aset, stabil/turun = supportive</label></li>
+          <li><input type=checkbox id="w6"><label for="w6">DTWEXBGS Dollar TWI — melemah = bullish BTC & EM, menguat = headwind global</label></li>
+          <li><input type=checkbox id="w7"><label for="w7">ICSA Jobless Claims (Kamis) — naik konsisten = labor market melambat = Fed tertekan cut</label></li>
+          <li><input type=checkbox id="w8"><label for="w8">Ada FOMC / Fed speaker minggu ini? Kalau ya → jadikan headline utama report</label></li>
+        </ul>
+        <h3 style="margin-top:14px">Crypto Market</h3>
+        <ul class="cl" id="cl-rw-2">
+          <li><input type=checkbox id="w9"><label for="w9">BTC Exchange netflow (CryptoQuant) — outflow = akumulasi, inflow = distribusi</label></li>
+          <li><input type=checkbox id="w10"><label for="w10">ETH Exchange netflow & staking trend</label></li>
+          <li><input type=checkbox id="w11"><label for="w11">Stablecoin supply USDT+USDC — naik = dry powder/demand naik</label></li>
+          <li><input type=checkbox id="w12"><label for="w12">Funding Rate BTC/ETH — ekstrem positif &gt;0.1% = long squeeze risk; negatif = short squeeze risk</label></li>
+          <li><input type=checkbox id="w13"><label for="w13">Open Interest BTC — naik = leverage naik (volatilitas akan datang)</label></li>
+          <li><input type=checkbox id="w14"><label for="w14">Weekly Options Expiry (Jumat) — size & max pain level</label></li>
+          <li><input type=checkbox id="w15"><label for="w15">BTC ETF Flow weekly total (Farside.co.uk) — net inflow atau outflow?</label></li>
+          <li><input type=checkbox id="w16"><label for="w16">BTC Dominance trend — naik = BTC season, turun = altseason mulai</label></li>
+          <li><input type=checkbox id="w17"><label for="w17">Sector rotation 7 hari — sektor apa yang outperform/underperform?</label></li>
+          <li><input type=checkbox id="w18"><label for="w18">Top 5 mover & loser 7 hari (CoinGecko/CMC)</label></li>
+          <li><input type=checkbox id="w19"><label for="w19">Hot news scan — Cointelegraph, Decrypt, TheBlock, Coindesk, CryptoPanic</label></li>
+          <li><input type=checkbox id="w20"><label for="w20">Hitung Signal Score minggu ini (+/−) dan catat perubahan vs minggu lalu</label></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Struktur Weekly Report</h3>
+        <div class="card" style="margin-bottom:10px">
+          <div class="row"><span style="font-weight:500">Section 1: Executive Summary</span></div>
+          <div class="row"><span>Signal Score minggu ini vs minggu lalu</span><span class="badge tx">Selalu ada</span></div>
+          <div class="row"><span>3 bullet poin paling penting</span></div>
+          <div class="row"><span>Net Liquidity change (angka konkret)</span></div>
+          <div class="row"><span>BTC performance WoW (%)</span></div>
+          <div class="row"><span>Bottom line 1 kalimat</span></div>
+        </div>
+        <div class="card" style="margin-bottom:10px">
+          <div class="row"><span style="font-weight:500">Section 2: Macro Pulse</span></div>
+          <div class="row"><span>Net Liquidity + TGA + RRP breakdown</span></div>
+          <div class="row"><span>Real yield + HY spread direction</span></div>
+          <div class="row"><span>Dollar TWI trend</span></div>
+          <div class="row"><span>Key data release recap</span></div>
+        </div>
+        <div class="card" style="margin-bottom:10px">
+          <div class="row"><span style="font-weight:500">Section 3: Crypto Market</span></div>
+          <div class="row"><span>BTC price + key support/resistance</span></div>
+          <div class="row"><span>Exchange netflow + stablecoin</span></div>
+          <div class="row"><span>ETF flows + derivatives</span></div>
+          <div class="row"><span>BTC dominance + altcoin rotation</span></div>
+        </div>
+        <div class="card" style="margin-bottom:10px">
+          <div class="row"><span style="font-weight:500">Section 4: Week Ahead</span></div>
+          <div class="row"><span>Economic calendar highlights</span></div>
+          <div class="row"><span>Expiry events (options/futures)</span></div>
+          <div class="row"><span>Key levels BTC untuk minggu depan</span></div>
+        </div>
+        <div class="card">
+          <div class="row"><span style="font-weight:500">Section 5: Chart Library</span></div>
+          <div class="row"><span>Net Liquidity vs BTC</span></div>
+          <div class="row"><span>Real Yield (DFII10) vs BTC</span></div>
+          <div class="row"><span>BTC S/R Heatmap (Python script)</span></div>
+          <div class="row"><span>HY Spread chart</span></div>
+          <div class="row"><span>Exchange netflow chart</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONTHLY -->
+  <div class="spanel" id="rm">
+    <div class="prog-wrap"><span class="prog-txt" id="pt-rm">0/0</span><div class="prog-bg"><div class="prog-fill" id="pf-rm"></div></div></div>
+    <div class="g2">
+      <div>
+        <h3>Macro Monthly</h3>
+        <ul class="cl" id="cl-rm">
+          <li><input type=checkbox id="m1"><label for="m1">NFP actual vs forecast — ingat: sering direvisi. 1.1 juta direvisi turun sejak 2022. Jangan over-react.</label></li>
+          <li><input type=checkbox id="m2"><label for="m2">CPI headline + Core CPI — trend 3 bulan ke arah mana?</label></li>
+          <li><input type=checkbox id="m3"><label for="m3">PCE & Core PCE (PCEPILFE) — Fed target metric. Jauh dari 2%?</label></li>
+          <li><input type=checkbox id="m4"><label for="m4">ISM Manufacturing PMI (NAPM) — above/below 50? Berapa bulan berturut-turut?</label></li>
+          <li><input type=checkbox id="m5"><label for="m5">JOLTS Job Openings — turun konsisten = labor market dingin = Fed lebih cepat cut</label></li>
+          <li><input type=checkbox id="m6"><label for="m6">Retail Sales (RRSFS) — turun = consumer stress = medium bullish Fed pivot</label></li>
+          <li><input type=checkbox id="m7"><label for="m7">UMich Consumer Sentiment (UMCSENT) + inflation expectations 1Y (MICH) — stagflasi signal?</label></li>
+          <li><input type=checkbox id="m8"><label for="m8">Global M2 Update: US (M2SL) + EU (ECB) + China (PBoC) + Japan (BoJ) — sum total naik/turun?</label></li>
+          <li><input type=checkbox id="m9"><label for="m9">CME FedWatch probability — berapa % cut/hold/hike di FOMC berikutnya?</label></li>
+          <li><input type=checkbox id="m10"><label for="m10">T10YIE Breakeven Inflation + T5YIE — ekspektasi inflasi pasar naik atau turun?</label></li>
+          <li><input type=checkbox id="m11"><label for="m11">Ada FOMC bulan ini? Dot plot update?</label></li>
+          <li><input type=checkbox id="m12"><label for="m12">Macro regime assessment — masih Goldilocks/Stagflasi/Deflation/Reflation yang sama bulan lalu?</label></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Crypto Monthly</h3>
+        <ul class="cl" id="cl-rm2">
+          <li><input type=checkbox id="m13"><label for="m13">Stablecoin total supply trend bulanan — net inflow atau outflow?</label></li>
+          <li><input type=checkbox id="m14"><label for="m14">BTC MVRV Z-Score — above +2 = euphoria, below -2 = bottom zone</label></li>
+          <li><input type=checkbox id="m15"><label for="m15">Puell Multiple — miner stress level</label></li>
+          <li><input type=checkbox id="m16"><label for="m16">SOPR (Spent Output Profit Ratio) — profit taking atau capitulation?</label></li>
+          <li><input type=checkbox id="m17"><label for="m17">BTC ETF monthly flow total — net positif atau negatif?</label></li>
+          <li><input type=checkbox id="m18"><label for="m18">CME futures institutional positioning — risk-on atau de-risking?</label></li>
+          <li><input type=checkbox id="m19"><label for="m19">DeFi TVL trend bulanan (DefiLlama)</label></li>
+          <li><input type=checkbox id="m20"><label for="m20">ETH/BTC ratio — altseason signal?</label></li>
+          <li><input type=checkbox id="m21"><label for="m21">Total2 (crypto ex-BTC) trend</label></li>
+          <li><input type=checkbox id="m22"><label for="m22">Monthly options expiry (Jumat terakhir) — size & dampak historis</label></li>
+          <li><input type=checkbox id="m23"><label for="m23">Top narrative bulan ini — AI×Crypto, RWA, DePIN, Meme, dll</label></li>
+          <li><input type=checkbox id="m24"><label for="m24">Narasi regime: konfirmasi atau membalik narasi bulan lalu?</label></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUARTERLY -->
+  <div class="spanel" id="rq">
+    <div class="prog-wrap"><span class="prog-txt" id="pt-rq">0/0</span><div class="prog-bg"><div class="prog-fill" id="pf-rq"></div></div></div>
+    <div class="g2">
+      <div>
+        <h3>Macro Quarterly</h3>
+        <ul class="cl" id="cl-rq">
+          <li><input type=checkbox id="q1"><label for="q1">GDP advance estimate — BUKAN hanya headline. Breakdown: Consumption %, Govt Spending %, Net Exports %, Investment %</label></li>
+          <li><input type=checkbox id="q2"><label for="q2">Treasury Refunding Announcement — arah supply obligasi quarter depan</label></li>
+          <li><input type=checkbox id="q3"><label for="q3">FOMC dengan SEP/dot plot (Mar/Jun/Sep/Des) — median rate projection berubah?</label></li>
+          <li><input type=checkbox id="q4"><label for="q4">Twin Deficit update: Fiscal (FYFSD) % GDP + Trade Balance (BOPGSTB) bulan terakhir</label></li>
+          <li><input type=checkbox id="q5"><label for="q5">Federal Debt trend (GFDEBTN) + Interest Payment % of Revenue (FYOINT) — debt spiral check</label></li>
+          <li><input type=checkbox id="q6"><label for="q6">Japan BoJ rate decision + IRLTLT01JPM156N JGB yield — carry trade unwind risk?</label></li>
+          <li><input type=checkbox id="q7"><label for="q7">Real Broad Dollar TWI (DTWEXBGS) — historical cycle position, GS projection</label></li>
+          <li><input type=checkbox id="q8"><label for="q8">TradFi Earnings Season — dampak ke risk sentiment dan korelasi BTC</label></li>
+          <li><input type=checkbox id="q9"><label for="q9">Consumer Delinquency Rate (DRCCLACBS) — naik ke level baru? Fed pivot signal?</label></li>
+          <li><input type=checkbox id="q10"><label for="q10">MMF Total Assets (WRMFSL) — dry powder makin besar atau mulai outflow?</label></li>
+          <li><input type=checkbox id="q11"><label for="q11">Macro regime 4-box assessment — update posisi sekarang</label></li>
+          <li><input type=checkbox id="q12"><label for="q12">Short Dovish Long Hawkish check — apakah paradigma berubah dari quarter lalu?</label></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Crypto Quarterly</h3>
+        <ul class="cl" id="cl-rq2">
+          <li><input type=checkbox id="q13"><label for="q13">Quarterly CME futures expiry (besar) — size & dampak historis</label></li>
+          <li><input type=checkbox id="q14"><label for="q14">Cross-asset performance table: BTC, ETH, top 10, vs SPY, Gold, DXY — siapa outperform?</label></li>
+          <li><input type=checkbox id="q15"><label for="q15">BTC halving cycle position — di fase mana sekarang (akumulasi/bull/distribusi/bear)?</label></li>
+          <li><input type=checkbox id="q16"><label for="q16">Mining economics — hash rate ATH/decline + cost of production + energy mix % renewable</label></li>
+          <li><input type=checkbox id="q17"><label for="q17">Institutional adoption update — ETF AUM milestone, corporate treasury, sovereign</label></li>
+          <li><input type=checkbox id="q18"><label for="q18">Regulatory landscape update — US/EU MiCA/Asia/Indonesia OJK progress</label></li>
+          <li><input type=checkbox id="q19"><label for="q19">S&P 500 Bull/Bear status (20% rule) — BTC correlation 90D berapa?</label></li>
+          <li><input type=checkbox id="q20"><label for="q20">Regional equity performance — US, China, EU, Japan, EM divergence?</label></li>
+          <li><input type=checkbox id="q21"><label for="q21">Listing Report review — grade semua project yang listing quarter ini</label></li>
+          <li><input type=checkbox id="q22"><label for="q22">Scenario forward-looking: Bull/Base/Bear untuk quarter depan + disclaimer eksplisit</label></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- YEARLY -->
+  <div class="spanel" id="ry">
+    <div class="prog-wrap"><span class="prog-txt" id="pt-ry">0/0</span><div class="prog-bg"><div class="prog-fill" id="pf-ry"></div></div></div>
+    <div class="g2">
+      <div>
+        <h3>Annual Macro Review</h3>
+        <ul class="cl" id="cl-ry">
+          <li><input type=checkbox id="y1"><label for="y1">5 Structural Pillars check: (1) Federal debt spiral (2) Twin deficit (3) Fed credibility erosi (4) De-dolarisasi BRICS (5) MMF dry powder — semua masih aktif?</label></li>
+          <li><input type=checkbox id="y2"><label for="y2">Real Broad Dollar TWI (DTWEXBGS) full year — sesuai GS projection? Dollar cycle di fase mana?</label></li>
+          <li><input type=checkbox id="y3"><label for="y3">QE/QT cycle full year — apakah Fed sudah/akan pivot ke QE baru?</label></li>
+          <li><input type=checkbox id="y4"><label for="y4">MMF total assets — rotation terjadi? Berapa % yang keluar dan ke mana?</label></li>
+          <li><input type=checkbox id="y5"><label for="y5">Japan carry trade status — BoJ rate di mana, unwind risk masih ada?</label></li>
+          <li><input type=checkbox id="y6"><label for="y6">Twin deficit trend full year — fiscal + trade semakin buruk atau membaik?</label></li>
+          <li><input type=checkbox id="y7"><label for="y7">Federal interest payment % of revenue — heading to 30-40% sesuai proyeksi Moody's?</label></li>
+          <li><input type=checkbox id="y8"><label for="y8">Stagflasi vs Goldilocks — di mana posisi akhir tahun ini?</label></li>
+          <li><input type=checkbox id="y9"><label for="y9">Jackson Hole recap — tonal shift Fed dari tahun lalu?</label></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Annual Crypto & Research Review</h3>
+        <ul class="cl" id="cl-ry2">
+          <li><input type=checkbox id="y10"><label for="y10">Full-year cross-asset performance: BTC, ETH, top 10 vs S&P, Gold, DXY, EM</label></li>
+          <li><input type=checkbox id="y11"><label for="y11">Full-year sector heatmap crypto — sektor apa yang paling outperform?</label></li>
+          <li><input type=checkbox id="y12"><label for="y12">BTC ETF full year net flow — institusi net buyer atau net seller?</label></li>
+          <li><input type=checkbox id="y13"><label for="y13">BTC halving cycle full year review — sesuai historical pattern?</label></li>
+          <li><input type=checkbox id="y14"><label for="y14">Review semua Listing Report — final grade A/B/C/D, delist candidates?</label></li>
+          <li><input type=checkbox id="y15"><label for="y15">Review Signal Score accuracy — berapa % prediksi arah benar? Jujur di laporan.</label></li>
+          <li><input type=checkbox id="y16"><label for="y16">Regulatory landscape full year — MiCA, US market structure bill, Indonesia OJK</label></li>
+          <li><input type=checkbox id="y17"><label for="y17">State of Crypto report (Messari/a16z/Delphi) — baca + highlight key insights</label></li>
+          <li><input type=checkbox id="y18"><label for="y18">Outlook tahun depan: Bull/Base/Bear scenario + probability % + key assumptions</label></li>
+          <li><input type=checkbox id="y19"><label for="y19">⭐ Transparansi: review momen analisis benar & salah. Ini yang bangun kredibilitas jangka panjang.</label></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNAL SCORE -->
+  <div class="spanel" id="rs">
+    <h3>Hitung Signal Score Minggu Ini</h3>
+    <p style="color:var(--td);font-size:12px;margin-bottom:16px">Centang kondisi yang terpenuhi, jumlahkan poin. Range: −10 (strong bear) hingga +10 (strong bull).</p>
+    <div class="g2">
+      <div class="card">
+        <div class="card-t" style="color:var(--gn)">Bullish Signals (+)</div>
+        <div class="row"><span>Net Liquidity naik MoM</span><span class="up">+2</span></div>
+        <div class="row"><span>TGA turun &gt;$20B minggu ini</span><span class="up">+2</span></div>
+        <div class="row"><span>Real Yield (DFII10) turun</span><span class="up">+2</span></div>
+        <div class="row"><span>HY Spread menyempit</span><span class="up">+1</span></div>
+        <div class="row"><span>BTC netflow outflow (akumulasi)</span><span class="up">+1</span></div>
+        <div class="row"><span>MMF outflow konsisten</span><span class="up">+1</span></div>
+        <div class="row"><span>Dollar TWI melemah</span><span class="up">+1</span></div>
+        <div class="row"><span>VIX turun &lt;20</span><span class="up">+1</span></div>
+        <div class="row"><span>ETF net inflow positif minggu ini</span><span class="up">+1</span></div>
+        <div class="row"><span>Funding rate netral/sedikit negatif</span><span class="up">+1</span></div>
+      </div>
+      <div class="card">
+        <div class="card-t" style="color:var(--rd)">Bearish Signals (−)</div>
+        <div class="row"><span>Net Liquidity turun MoM</span><span class="dn">−2</span></div>
+        <div class="row"><span>TGA naik &gt;$20B minggu ini</span><span class="dn">−2</span></div>
+        <div class="row"><span>Real Yield (DFII10) naik</span><span class="dn">−2</span></div>
+        <div class="row"><span>HY Spread melebar</span><span class="dn">−1</span></div>
+        <div class="row"><span>BTC netflow inflow (distribusi)</span><span class="dn">−1</span></div>
+        <div class="row"><span>SOFR-IORB spike positif</span><span class="dn">−2</span></div>
+        <div class="row"><span>Dollar TWI menguat tajam</span><span class="dn">−1</span></div>
+        <div class="row"><span>VIX spike &gt;25</span><span class="dn">−1</span></div>
+        <div class="row"><span>ETF net outflow konsisten</span><span class="dn">−1</span></div>
+        <div class="row"><span>Funding rate ekstrem positif &gt;0.1%</span><span class="dn">−1</span></div>
+      </div>
+    </div>
+    <div class="card am" style="margin-top:4px">
+      <div class="card-t">Interpretasi Skor</div>
+      <div class="g4">
+        <div class="row"><span class="up">+7 to +10</span><span>Strong Bullish — overweight BTC</span></div>
+        <div class="row"><span class="up">+3 to +6</span><span>Mild Bullish — bias long</span></div>
+        <div class="row"><span class="mx">−2 to +2</span><span>Neutral — wait and see</span></div>
+        <div class="row"><span class="dn">−3 to −10</span><span>Bearish — reduce exposure</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ LISTING REPORT ═══════════════════ -->
+<section id="listing" class="panel">
+  <div class="ey">Due Diligence Framework</div>
+  <h2>Project Listing Report Template</h2>
+  <p class="lead">Framework standar untuk setiap project yang akan listing. Isi semua 6 bagian sebelum memberikan rekomendasi.</p>
+
+  <div class="g3">
+    <div class="card">
+      <div class="card-t">Part 1 — Project Overview</div>
+      <div class="row"><span>Project name + ticker symbol</span><span class="badge t1">Core</span></div>
+      <div class="row"><span>Chain / ecosystem</span></div>
+      <div class="row"><span>Category / sector (DeFi/L1/L2/AI/RWA dll)</span></div>
+      <div class="row"><span>Launch date + mainnet status</span></div>
+      <div class="row"><span>Team background — doxxed atau anon?</span></div>
+      <div class="row"><span>VC backing + round size</span><span class="badge t1">Key</span></div>
+      <div class="row"><span>Audit status (CertiK/Hacken/Trail of Bits)</span><span class="badge tx">Critical</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t">Part 2 — Tokenomics</div>
+      <div class="row"><span>Total supply</span><span class="badge t1">Core</span></div>
+      <div class="row"><span>Circulating supply at listing</span></div>
+      <div class="row"><span>% circulating / FDV ratio</span><span class="badge tx">Watch</span></div>
+      <div class="row"><span>FDV at listing price</span></div>
+      <div class="row"><span>Market cap at listing price</span></div>
+      <div class="row"><span>Token unlock schedule (chart)</span><span class="badge tx">Critical</span></div>
+      <div class="row"><span>Vesting: team / investor / foundation</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t">Part 3 — Fundamentals</div>
+      <div class="row"><span>Problem yang diselesaikan</span><span class="badge t1">Core</span></div>
+      <div class="row"><span>Competitive landscape (siapa kompetitor?)</span></div>
+      <div class="row"><span>TVL / protocol revenue (jika DeFi)</span></div>
+      <div class="row"><span>Daily active users / transactions</span></div>
+      <div class="row"><span>GitHub commits (90 hari terakhir)</span></div>
+      <div class="row"><span>Roadmap realism check</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t">Part 4 — Market Context</div>
+      <div class="row"><span>Narrative yang sedang trending</span><span class="badge t1">Key</span></div>
+      <div class="row"><span>Macro timing (bull/bear market)</span></div>
+      <div class="row"><span>Exchange listing lain (Tier 1/2/3)</span></div>
+      <div class="row"><span>Peer project comparison (FDV)</span></div>
+      <div class="row"><span>Community size (Discord/TG/X)</span></div>
+      <div class="row"><span>Trading pair yang disarankan</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t">Part 5 — Risk Assessment</div>
+      <div class="row"><span>Unlock risk — kapan unlock besar berikutnya?</span><span class="badge tx">Critical</span></div>
+      <div class="row"><span>Regulatory risk by project type</span></div>
+      <div class="row"><span>Smart contract risk (audit?)</span></div>
+      <div class="row"><span>Liquidity risk (market depth tipis?)</span></div>
+      <div class="row"><span>Centralization risk (multisig? admin key?)</span></div>
+      <div class="row"><span>Historical team issues / rug flags</span><span class="badge tx">Red flag</span></div>
+    </div>
+    <div class="card am">
+      <div class="card-t">Part 6 — Verdict</div>
+      <div class="row"><span>Overall rating 1–10</span><span class="badge t1">Final</span></div>
+      <div class="row"><span>Listing recommendation</span></div>
+      <div class="row"><span>Risk category: Low/Medium/High</span></div>
+      <div class="row"><span>Key risks to monitor post-listing</span></div>
+      <div class="row"><span>Review date (30/90/180/365 hari)</span></div>
+    </div>
+  </div>
+
+  <div class="ey" style="margin-top:8px">Scoring Matrix — 3 Dimensi Utama</div>
+  <div class="g3">
+    <div class="card">
+      <div class="card-t">Technology Score (0–10)</div>
+      <div class="row"><span>Audit clean (CertiK/Hacken)</span><span class="up">+2</span></div>
+      <div class="row"><span>GitHub aktif 90 hari+</span><span class="up">+2</span></div>
+      <div class="row"><span>Novel vs simple fork</span><span class="mx">+0–2</span></div>
+      <div class="row"><span>Mainnet live (bukan testnet)</span><span class="up">+2</span></div>
+      <div class="row"><span>No audit / testnet only</span><span class="dn">−2</span></div>
+      <div class="row"><span>Previous exploit history</span><span class="dn">−3</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t">Tokenomics Score (0–10)</div>
+      <div class="row"><span>Circulating / FDV &gt;20%</span><span class="up">+2</span></div>
+      <div class="row"><span>Team vesting &gt;1 tahun cliff</span><span class="up">+2</span></div>
+      <div class="row"><span>No suspicious insider wallet</span><span class="up">+2</span></div>
+      <div class="row"><span>FDV vs peer = wajar</span><span class="mx">+0–2</span></div>
+      <div class="row"><span>Circulating / FDV &lt;5%</span><span class="dn">−3 (unlock bomb)</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t">Narrative Score (0–10)</div>
+      <div class="row"><span>Riding hot sector (AI, RWA, DePIN)</span><span class="up">+3</span></div>
+      <div class="row"><span>VC backing Tier 1 (a16z, Paradigm)</span><span class="up">+2</span></div>
+      <div class="row"><span>Community size organic</span><span class="mx">+0–2</span></div>
+      <div class="row"><span>Already Tier 1 exchange = less attention</span><span class="mx">+1 diluted</span></div>
+      <div class="row"><span>Unclear/dead narrative</span><span class="dn">−2</span></div>
+    </div>
+  </div>
+
+  <div class="ey">Grading Threshold</div>
+  <div class="g4">
+    <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div class="grade gA">A</div><div class="card-t" style="margin-bottom:0;color:var(--gn)">Excellent (8–10)</div></div><div style="font-size:11px;color:var(--td)">Strong recommend. Low risk, solid narrative, tokenomics clean.</div></div>
+    <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div class="grade gB">B</div><div class="card-t" style="margin-bottom:0;color:var(--am)">Good (6–7)</div></div><div style="font-size:11px;color:var(--td)">Recommend with monitoring. Minor risks ada tapi manageable.</div></div>
+    <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div class="grade gC">C</div><div class="card-t" style="margin-bottom:0;color:var(--bl)">Borderline (4–5)</div></div><div style="font-size:11px;color:var(--td)">Conditional listing. Flag risiko ke tim. Review ketat post-listing.</div></div>
+    <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div class="grade gD">D</div><div class="card-t" style="margin-bottom:0;color:var(--rd)">Poor (0–3)</div></div><div style="font-size:11px;color:var(--td)">Tidak direkomendasikan. Red flags terlalu banyak.</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PERFORMANCE ═══════════════════ -->
+<section id="performance" class="panel">
+  <div class="ey">Post-Listing Tracking</div>
+  <h2>1-Year Performance Report Framework</h2>
+  <p class="lead">Review setiap project yang listing di 4 checkpoint: D1-7, M1, Q1, dan Annual. Buat spreadsheet terpisah dengan template ini.</p>
+
+  <div class="ey">Timeline Review Checkpoint</div>
+  <div class="g4">
+    <div class="card">
+      <div class="card-t" style="color:var(--gn)">Launch Week (D1–7)</div>
+      <div class="row"><span>Opening price vs listing price</span></div>
+      <div class="row"><span>Volume D1, D3, D7</span></div>
+      <div class="row"><span>Price high/low range</span></div>
+      <div class="row"><span>Orderbook depth</span></div>
+      <div class="row"><span>Community sentiment spike</span></div>
+      <div class="row"><span>Any unusual wallet activity?</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t" style="color:var(--am)">Month 1 (30 Hari)</div>
+      <div class="row"><span>Return vs listing price (%)</span></div>
+      <div class="row"><span>Volume decay rate D7→M1</span></div>
+      <div class="row"><span>BTC beta (correlation 30D)</span></div>
+      <div class="row"><span>Unlock schedule hit?</span></div>
+      <div class="row"><span>Social metric trend</span></div>
+      <div class="row"><span>Team execution update</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t" style="color:var(--am)">Quarter 1 (90 Hari)</div>
+      <div class="row"><span>Return vs BTC same period</span></div>
+      <div class="row"><span>Return vs peer sector</span></div>
+      <div class="row"><span>On-chain activity growth</span></div>
+      <div class="row"><span>Team vs roadmap execution</span></div>
+      <div class="row"><span>Fundamental update</span></div>
+      <div class="row"><span>Delist risk assessment</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t" style="color:var(--pu)">Annual (365 Hari)</div>
+      <div class="row"><span>Return vs BTC</span></div>
+      <div class="row"><span>Return vs ETH</span></div>
+      <div class="row"><span>Return vs sector index</span></div>
+      <div class="row"><span>Volume maintained?</span></div>
+      <div class="row"><span>Final grade A/B/C/D</span><span class="badge tp">Final</span></div>
+      <div class="row"><span>Continue / Review / Delist</span></div>
+    </div>
+  </div>
+
+  <div class="ey">Metrics yang Harus Ada di Spreadsheet</div>
+  <table class="tbl">
+    <thead><tr><th>Kategori</th><th>Metric</th><th>D1-7</th><th>M1</th><th>Q1</th><th>Annual</th></tr></thead>
+    <tbody>
+      <tr><td>Price</td><td>Return from listing price</td><td class="mono">✓</td><td class="mono">✓</td><td class="mono">✓</td><td class="mono">✓</td></tr>
+      <tr><td>Price</td><td>Return vs BTC same period</td><td class="mono">—</td><td class="mono">✓</td><td class="mono">✓</td><td class="mono">✓</td></tr>
+      <tr><td>Price</td><td>ATH & ATL post-listing</td><td class="mono">✓</td><td class="mono">✓</td><td class="mono">✓</td><td class="mono">✓</td></tr>
+      <tr><td>Volume</td><td>Avg daily volume</td><td class="mono">✓</td><td class="mono">✓</td><td class="mono">✓</td><td class="mono">✓</td></tr>
+      <tr><td>Volume</td><td>Volume decay % (D7 vs M3)</td><td class="mono">—</td><td class="mono">—</td><td class="mono">✓</td><td class="mono">✓</td></tr>
+      <tr><td>Fundamentals</td><td>FDV current vs listing</td><td class="mono">—</td><td class="mono">✓</td><td class="mono">✓</td><td class="mono">✓</td></tr>
+      <tr><td>Fundamentals</td><td>Total unlock released (%)</td><td class="mono">—</td><td class="mono">✓</td><td class="mono">✓</td><td class="mono">✓</td></tr>
+      <tr><td>Fundamentals</td><td>TVL growth (jika DeFi)</td><td class="mono">—</td><td class="mono">✓</td><td class="mono">✓</td><td class="mono">✓</td></tr>
+      <tr><td>Grade</td><td>Listing quality grade</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td><td class="mono">A/B/C/D</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ey">Annual Grade System</div>
+  <div class="g4">
+    <div class="card"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><div class="grade gA">A</div><b style="color:var(--gn)">Excellent</b></div><div style="font-size:11px;color:var(--td)">Return &gt; BTC +50% · Volume maintained · Fundamental growth · Community aktif</div></div>
+    <div class="card"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><div class="grade gB">B</div><b style="color:var(--am)">Good</b></div><div style="font-size:11px;color:var(--td)">Return &gt; BTC 0–50% · Volume mild decay · Fundamentals stable · No major issues</div></div>
+    <div class="card"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><div class="grade gC">C</div><b style="color:var(--bl)">Average</b></div><div style="font-size:11px;color:var(--td)">Return underperform BTC · Volume &gt;70% decline · No fundamental growth · Under review</div></div>
+    <div class="card"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><div class="grade gD">D</div><b style="color:var(--rd)">Poor</b></div><div style="font-size:11px;color:var(--td)">Return &lt;−70% from listing · Volume near zero · Team red flags · Delist candidate</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ COMMUNITY ═══════════════════ -->
+<section id="community" class="panel">
+  <div class="ey">Organic Marketing Engine</div>
+  <h2>Community Ops — Discord & Telegram</h2>
+  <p class="lead">Satu riset institutional → banyak output. Konsistensi harian membangun trust lebih kuat dari ads manapun.</p>
+
+  <div class="ey">Daily BTC Brief — template siap pakai (08.00 WIB)</div>
+  <div class="code">☀️ <span class="hi">BTC Daily Brief</span> — [DD/MMM/YYYY]
+
+📊 Price: $<span class="hg">[harga]</span> | [+/-X%] 24h
+🎯 Support: $[level] · $[level]
+🎯 Resistance: $[level] · $[level]
+
+💧 <span class="hi">Macro:</span> Net Liquidity [naik $XB / turun $XB] minggu ini
+[Indikator kunci yang paling relevan hari ini — 1 kalimat]
+
+📰 <span class="hi">Key News:</span>
+• [News 1 — 1 kalimat, source]
+• [News 2 — 1 kalimat, source]
+
+📈 <span class="hi">Derivatives:</span> Funding [positif/negatif/netral] | OI [naik/turun]
+
+🔮 <span class="hi">Outlook hari ini:</span> [1 kalimat bias berbasis data — bukan prediksi harga]
+
+📄 Weekly Report: [link Substack]
+❓ Ask Session: [Selasa/Kamis] 17.00 WIB</div>
+
+  <div class="ey">Breaking News Protocol</div>
+  <div class="code">🚨 <span class="hi">BREAKING:</span> [Judul berita singkat]
+
+Apa yang terjadi:
+[2–3 kalimat faktual]
+
+Implikasi langsung:
+→ Untuk BTC: [dampak jangka pendek]
+→ Untuk market: [sentimen umum]
+
+Yang perlu dipantau:
+→ [Level atau event yang jadi konfirmasi]
+
+Update lanjutan menyusul 🔄</div>
+
+  <div class="g2">
+    <div>
+      <div class="ey">Discord Channel Structure</div>
+      <div class="card">
+        <div class="row"><span>#announcements</span><span class="badge t3">Read-only</span></div>
+        <div class="row"><span>#daily-btc-brief</span><span class="badge tx">Post-only</span></div>
+        <div class="row"><span>#research-reports</span><span class="badge tx">Link-only</span></div>
+        <div class="row"><span>#market-chat</span><span class="badge t1">Open</span></div>
+        <div class="row"><span>#macro-education</span><span class="badge t2">Education</span></div>
+        <div class="row"><span>#ask-the-analyst</span><span class="badge t1">Q&A</span></div>
+        <div class="row"><span>#listings-updates</span><span class="badge t2">Listing</span></div>
+        <div class="row"><span>#price-alerts</span><span class="badge t2">Alert bot</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="ey">Weekly Content Calendar</div>
+      <div class="cal">
+        <div class="cal-c"><div class="cal-d">Senin</div><div class="cal-t">Post Weekly Report + 3 bullet highlight ke semua channel</div></div>
+        <div class="cal-c"><div class="cal-d">Selasa</div><div class="cal-t">Daily Brief + Ask Session 17.00 WIB</div></div>
+        <div class="cal-c"><div class="cal-d">Rabu</div><div class="cal-t">Daily Brief + Education post + X thread</div></div>
+        <div class="cal-c"><div class="cal-d">Kamis</div><div class="cal-t">Daily Brief + Ask Session 17.00 WIB (Jobless Claims day)</div></div>
+        <div class="cal-c"><div class="cal-d">Jumat</div><div class="cal-t">Daily Brief + Weekly recap + Substack publish 12.00</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ASK SESSION ═══════════════════ -->
+<section id="ask" class="panel">
+  <div class="ey">Live Session Framework</div>
+  <h2>Ask the Analyst — SOP</h2>
+  <p class="lead">2× seminggu (Selasa & Kamis) · 17.00–18.00 WIB · Telegram Voice / Discord Stage · 60 menit.</p>
+
+  <div class="g2">
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-t">Rundown 60 Menit</div>
+      <div class="tl">
+        <div class="tl-item on"><div class="tl-t">00–05 menit</div><div class="tl-main">Recap market hari ini</div><div class="tl-sub">BTC price + 1 key macro update. Singkat, langsung ke poin.</div></div>
+        <div class="tl-item on"><div class="tl-t">05–10 menit</div><div class="tl-main">Highlight terpenting minggu ini</div><div class="tl-sub">1 topik macro atau crypto yang paling impactful. Edukatif.</div></div>
+        <div class="tl-item on"><div class="tl-t">10–50 menit</div><div class="tl-main">Open Q&A — jawab pertanyaan member</div><div class="tl-sub">Prioritas pertanyaan yang sudah dikirim sebelumnya + live questions.</div></div>
+        <div class="tl-item on"><div class="tl-t">50–55 menit</div><div class="tl-main">Outlook 2–3 hari ke depan</div><div class="tl-sub">Data-based bias. Bukan price prediction — framework kondisi market.</div></div>
+        <div class="tl-item hot"><div class="tl-t">55–60 menit</div><div class="tl-main">Recap + CTA</div><div class="tl-sub">Poin terpenting sesi · Reminder Weekly Report link · Jadwal Ask Session berikutnya</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-t">Announcement Template</div>
+      <div class="code" style="font-size:11px">🙋 <span class="hi">ASK THE ANALYST</span> — [Hari], [Tanggal]
+17.00 WIB | Telegram Voice / Discord Stage
+
+Minggu ini kita bahas:
+📌 [Topik 1 yang relevan]
+📌 [Topik 2]
+📌 Open Q&A — tanya apapun soal market
+
+Kirim pertanyaanmu di sini sebelum sesi 👇
+Durasi ~60 menit 🎙️</div>
+    </div>
+  </div>
+
+  <div class="ey">Cara Handle Setiap Tipe Pertanyaan</div>
+  <table class="tbl">
+    <thead><tr><th>Tipe Pertanyaan</th><th>Framework Jawaban</th><th>Catatan</th></tr></thead>
+    <tbody>
+      <tr><td>Price prediction ("BTC ke mana?")</td><td>Beri framework: kondisi saat ini [X], historis ketika ini terjadi [Y], key levels [S/R]. Jangan kasih angka target.</td><td class="mono badge tx">Jangan prediksi</td></tr>
+      <tr><td>"Apakah ini waktu beli?"</td><td>Explain signal score + kondisi likuiditas. "Saya tidak beri financial advice, tapi data menunjukkan [X]. Keputusan tetap di kamu."</td><td class="mono badge t2">Data-based</td></tr>
+      <tr><td>Altcoin spesifik</td><td>Rujuk ke Listing Report jika sudah listed. Kalau belum, frame via: tokenomics, narrative fit, macro timing.</td><td class="mono badge t2">Listing ref</td></tr>
+      <tr><td>Macro / data release</td><td>Jawab langsung pakai data dari report terakhir + implikasi ke Fed + implikasi ke BTC.</td><td class="mono badge t1">Core skill</td></tr>
+      <tr><td>"Kapan altseason?"</td><td>BTC dominance chart + ETH/BTC ratio + liquidity condition. Altseason ketika BTC dom turun + likuiditas berlimpah.</td><td class="mono badge t2">Framework</td></tr>
+      <tr><td>"Insider info ada?"</td><td>Tidak pernah punya, tidak pernah akan punya. Analisis berbasis data publik saja.</td><td class="mono badge tx">Ethical line</td></tr>
+      <tr><td>"Kapan listing [token X]?"</td><td>Redirect ke exchange official channels. Bukan domain analyst.</td><td class="mono badge t3">Redirect</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ey">FAQ Bank — Top Pertanyaan yang Selalu Muncul</div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-t">Market Understanding</div>
+      <div class="row"><span>Kenapa BTC turun padahal news bagus?</span><span class="badge t2">"Buy the rumor sell the news"</span></div>
+      <div class="row"><span>Kenapa BTC dan saham turun bersamaan?</span><span class="badge t3">Risk asset correlation</span></div>
+      <div class="row"><span>Apa pengaruh Fed ke BTC?</span><span class="badge t1">Liquidity framework</span></div>
+      <div class="row"><span>Apa itu carry trade Jepang?</span><span class="badge t2">Borrowing JPY 0% → invest global</span></div>
+      <div class="row"><span>Kenapa dolar menguat = BTC tertekan?</span><span class="badge t1">TWI & global liquidity</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t">Crypto Specific</div>
+      <div class="row"><span>Kapan altseason?</span><span class="badge t2">BTC dom + ETH/BTC + M2</span></div>
+      <div class="row"><span>ETF pengaruhnya apa ke BTC?</span><span class="badge t1">Institutional demand inflow</span></div>
+      <div class="row"><span>Halving kapan efeknya terasa?</span><span class="badge t2">6–18 bulan post-halving historis</span></div>
+      <div class="row"><span>Apakah bear market sudah selesai?</span><span class="badge t2">20% rule + macro regime</span></div>
+      <div class="row"><span>Apa itu funding rate?</span><span class="badge t3">Biaya hold posisi long/short perp</span></div>
+    </div>
+  </div>
+  <div class="focus" style="margin-top:8px"><b>Disclaimer wajib di akhir setiap sesi:</b> "Semua yang dibahas di sini adalah analisis berdasarkan data publik dan bukan financial advice. Selalu lakukan riset sendiri (DYOR) dan manage risiko sesuai kemampuan masing-masing."</div>
+</section>
+
+<!-- ═══════════════════ FRED CODES ═══════════════════ -->
+<section id="fred" class="panel">
+  <div class="ey">Database Referensi</div>
+  <h2>FRED Codes — Master Reference</h2>
+  <p class="lead">Klik kode untuk copy. Akses via: fred.stlouisfed.org/series/[KODE]</p>
+
+  <input id="fred-search" placeholder="Cari kode, nama, atau kategori…" oninput="filterFred()">
+  <div class="ftier">
+    <button class="fbtn on" onclick="setFt('all',this)">Semua</button>
+    <button class="fbtn" onclick="setFt('t1',this)">🟢 Tier 1</button>
+    <button class="fbtn" onclick="setFt('t2',this)">🟡 Tier 2</button>
+    <button class="fbtn" onclick="setFt('t3',this)">⚪ Tier 3</button>
+    <button class="fbtn" onclick="setFt('tx',this)">🔴 Jangan Langsung</button>
+    <button class="fbtn" onclick="setFt('liq',this)">💧 Likuiditas</button>
+    <button class="fbtn" onclick="setFt('rate',this)">📈 Rates</button>
+    <button class="fbtn" onclick="setFt('credit',this)">🏦 Kredit</button>
+    <button class="fbtn" onclick="setFt('infl',this)">🔥 Inflasi</button>
+    <button class="fbtn" onclick="setFt('labor',this)">👷 Labor</button>
+    <button class="fbtn" onclick="setFt('global',this)">🌍 Global</button>
+  </div>
+  <div class="fcnt" id="fcnt">Menampilkan semua data</div>
+  <table class="tbl" id="fred-table">
+    <thead><tr><th>Code</th><th>Nama</th><th>Kategori</th><th>Tier BTC</th><th>Frekuensi</th><th>Arah vs BTC</th><th>Korelasikan dengan</th></tr></thead>
+    <tbody id="fred-tbody"></tbody>
+  </table>
+</section>
+
+<!-- ═══════════════════ TOOLS ═══════════════════ -->
+<section id="tools" class="panel">
+  <div class="ey">Tech & Data Stack</div>
+  <h2>Tools Map — Dipetakan per Fungsi</h2>
+  <p class="lead">Setiap kategori data punya sumber terbaik. Ini yang kamu butuhkan untuk institutional-grade research.</p>
+
+  <div class="g3">
+    <div>
+      <div class="tool-group"><div class="ey">Macro Data Core</div><div class="pills"><span class="pill">FRED (stlouisfed.org)</span><span class="pill">US Treasury</span><span class="pill">CME FedWatch</span><span class="pill">ICI.org (MMF)</span><span class="pill">BIS.org (Global M2)</span></div></div>
+      <div class="tool-group"><div class="ey">Central Banks Direct</div><div class="pills"><span class="pill">Fed (federalreserve.gov)</span><span class="pill">ECB (ecb.europa.eu)</span><span class="pill">PBoC (pbc.gov.cn)</span><span class="pill">BoJ (boj.or.jp)</span></div></div>
+      <div class="tool-group"><div class="ey">Market Intelligence</div><div class="pills"><span class="pill">TradingEconomics.com</span><span class="pill">MacroMicro.me</span><span class="pill">GS Global Insights</span><span class="pill">Guggenheim Research</span></div></div>
+    </div>
+    <div>
+      <div class="tool-group"><div class="ey">On-Chain Analytics</div><div class="pills"><span class="pill">Glassnode</span><span class="pill">CryptoQuant</span><span class="pill">Nansen.ai</span><span class="pill">Dune Analytics</span><span class="pill">CBECI (ccaf.io)</span><span class="pill">HolderScan</span></div></div>
+      <div class="tool-group"><div class="ey">Market Structure</div><div class="pills"><span class="pill">TradingView</span><span class="pill">Coinglass</span><span class="pill">Laevitas.ch (options)</span><span class="pill">Artemis Analytics</span><span class="pill">Token Terminal</span></div></div>
+      <div class="tool-group"><div class="ey">ETF & Institutional</div><div class="pills"><span class="pill">Farside.co.uk/bitcoin-etf</span><span class="pill">Blackrock IBIT</span><span class="pill">SEC EDGAR (13F)</span><span class="pill">CME Group</span></div></div>
+    </div>
+    <div>
+      <div class="tool-group"><div class="ey">News & Research</div><div class="pills"><span class="pill">CoinDesk</span><span class="pill">The Block</span><span class="pill">Decrypt</span><span class="pill">CryptoPanic</span><span class="pill">Messari</span><span class="pill">Delphi Digital</span><span class="pill">Binance Research</span></div></div>
+      <div class="tool-group"><div class="ey">Productivity</div><div class="pills"><span class="pill">Notion (workspace)</span><span class="pill">Substack (newsletter)</span><span class="pill">X / Twitter</span><span class="pill">Canva (visual)</span><span class="pill">Google Sheets</span><span class="pill">Telegram Bot</span></div></div>
+      <div class="tool-group"><div class="ey">Python Stack</div><div class="pills"><span class="pill">yfinance</span><span class="pill">fredapi</span><span class="pill">pandas</span><span class="pill">matplotlib</span><span class="pill">plotly</span><span class="pill">scipy.stats</span><span class="pill">requests</span><span class="pill">jupyter</span></div></div>
+    </div>
+  </div>
+
+  <div class="ey" style="margin-top:8px">KPI — Self-Evaluation Bulanan</div>
+  <div class="g4">
+    <div class="card"><div class="card-t">Content</div>
+      <div class="row"><span>X follower growth MoM</span><span class="badge t2">Target +20%</span></div>
+      <div class="row"><span>Substack open rate</span><span class="badge t2">Target &gt;40%</span></div>
+      <div class="row"><span>Report publish on time</span><span class="badge t1">Target 100%</span></div>
+    </div>
+    <div class="card"><div class="card-t">Community</div>
+      <div class="row"><span>Daily brief rate</span><span class="badge t1">Target 100%</span></div>
+      <div class="row"><span>Ask session attendance</span><span class="badge t2">Track MoM</span></div>
+      <div class="row"><span>Response time</span><span class="badge t2">Target &lt;4 jam</span></div>
+    </div>
+    <div class="card"><div class="card-t">Research Quality</div>
+      <div class="row"><span>Listing report accuracy</span><span class="badge t2">Track grade</span></div>
+      <div class="row"><span>Signal score accuracy</span><span class="badge t2">Track weekly</span></div>
+      <div class="row"><span>Performance avg grade</span><span class="badge t1">Target &gt;B</span></div>
+    </div>
+    <div class="card"><div class="card-t">Exchange Impact</div>
+      <div class="row"><span>Report views/downloads</span><span class="badge t2">Track MoM</span></div>
+      <div class="row"><span>Community referral</span><span class="badge t2">Track</span></div>
+      <div class="row"><span>Listing quality avg</span><span class="badge t2">Track QoQ</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>RESEARCH DESK — Macro × Digital Asset × TradFi · Institutional-grade CEX Research Platform</footer>
+
+<div id="toast" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:6px 16px;border-radius:20px;font-size:12px;font-family:var(--fm);opacity:0;transition:opacity .3s;pointer-events:none;z-index:999"></div>
+
+<script>
+// CLOCK
+function pad(n){return n.toString().padStart(2,'0');}
+function updateClock(){
+  const d=new Date();
+  document.getElementById('clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  const days=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  document.getElementById('datebox').textContent=days[d.getDay()]+', '+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
+}
+setInterval(updateClock,1000); updateClock();
+
+// DATE HELPERS
+function strip(d){const x=new Date(d);x.setHours(0,0,0,0);return x;}
+function fmtH(d){const M=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];return d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();}
+function daysBetween(a,b){return Math.round((strip(b)-strip(a))/86400000);}
+function nextWeekday(tgt,from){const d=strip(from);const diff=(tgt-d.getDay()+7)%7;d.setDate(d.getDate()+(diff||7));return d;}
+function firstWD(y,m,tgt){const d=new Date(y,m,1);const diff=(tgt-d.getDay()+7)%7;d.setDate(1+diff);return d;}
+function lastWD(y,m,tgt){const d=new Date(y,m+1,0);const diff=(d.getDay()-tgt+7)%7;d.setDate(d.getDate()-diff);return d;}
+function nextFF(from){let y=from.getFullYear(),m=from.getMonth();let c=firstWD(y,m,5);if(c<strip(from)){m++;if(m>11){m=0;y++;}c=firstWD(y,m,5);}return c;}
+function nextLF(from){let y=from.getFullYear(),m=from.getMonth();let c=lastWD(y,m,5);if(c<strip(from)){m++;if(m>11){m=0;y++;}c=lastWD(y,m,5);}return c;}
+function nextQExp(from){const qm=[2,5,8,11];const y=from.getFullYear();for(const m of qm){const c=lastWD(y,m,5);if(c>=strip(from))return c;}return lastWD(y+1,2,5);}
+
+// FOMC 2026
+const FOMC=[
+  {date:'2026-01-28',sep:false},{date:'2026-03-18',sep:true},
+  {date:'2026-04-29',sep:false},{date:'2026-06-17',sep:true},
+  {date:'2026-07-29',sep:false},{date:'2026-09-16',sep:true},
+  {date:'2026-10-28',sep:false},{date:'2026-12-09',sep:true},
+];
+const today=new Date();
+
+document.getElementById('fomc-list').textContent=FOMC.map(f=>{
+  const d=new Date(f.date+'T00:00:00');
+  return fmtH(d)+(f.sep?'*':'');
+}).join(' · ')+' (*dot plot)';
+
+// EVENT POOL
+const events=[];
+FOMC.forEach(f=>{const d=new Date(f.date+'T00:00:00');if(d>=strip(today))events.push({date:d,label:'FOMC'+(f.sep?' + Dot Plot':''),tag:'FOMC'});});
+events.push({date:nextWeekday(4,today),label:'Jobless Claims',tag:'WEEKLY'});
+events.push({date:nextFF(today),label:'Non-Farm Payrolls',tag:'MONTHLY'});
+events.push({date:nextLF(today),label:'Monthly Options Expiry',tag:'CRYPTO'});
+events.push({date:nextQExp(today),label:'Quarterly CME Expiry',tag:'CRYPTO'});
+const jh=new Date('2026-08-22');if(jh>=strip(today))events.push({date:jh,label:'Jackson Hole',tag:'ANNUAL'});
+events.sort((a,b)=>a.date-b.date);
+
+// TICKER
+const tk=document.getElementById('ticker');
+const ti=events.slice(0,8).map(e=>'<span>['+e.tag+'] <b>'+e.label+'</b> — '+fmtH(e.date)+' ('+daysBetween(today,e.date)+'d)</span>').join('');
+tk.innerHTML=ti+ti;
+
+// HERO
+if(events.length){document.getElementById('hero-event').textContent=events[0].label;document.getElementById('hero-days').textContent=daysBetween(today,events[0].date);}
+
+// STATS
+const sdefs=[{l:'Next FOMC',ev:events.find(e=>e.tag==='FOMC')},{l:'Next NFP',ev:events.find(e=>e.label.includes('NFP'))},{l:'Jobless Claims',ev:events.find(e=>e.label.includes('Claims'))},{l:'Options Expiry',ev:events.find(e=>e.label.includes('Options'))}];
+document.getElementById('stat-grid').innerHTML=sdefs.map(s=>{
+  if(!s.ev)return'';const d=daysBetween(today,s.ev.date);
+  return'<div class="stat"><div class="stat-l">'+s.l+'</div><div class="stat-v">'+fmtH(s.ev.date)+'</div><div class="stat-s">'+d+' hari lagi</div></div>';
+}).join('');
+
+// FOCUS
+const yl=daysBetween(today,new Date('2026-12-31'));
+document.getElementById('focus-note').innerHTML='<b>Fokus sekarang:</b> event terdekat adalah <b>'+events[0].label+'</b> dalam '+daysBetween(today,events[0].date)+' hari. Sisa <b>'+yl+' hari</b> di 2026.';
+
+// NAV TABS
+document.querySelectorAll('.ntab').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.ntab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.t).classList.add('active');});});
+
+// SUB TABS (report)
+document.querySelectorAll('.stab').forEach(b=>{b.addEventListener('click',()=>{const p=b.closest('.panel');p.querySelectorAll('.stab').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.spanel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.sub).classList.add('active');});});
+
+// CHECKLIST PROGRESS
+function buildProgress(listId,ptId,pfId){
+  const ul=document.getElementById(listId);if(!ul)return;
+  function upd(){
+    const boxes=ul.querySelectorAll('input[type=checkbox]');
+    const chk=ul.querySelectorAll('input[type=checkbox]:checked').length;
+    document.getElementById(ptId).textContent=chk+'/'+boxes.length;
+    document.getElementById(pfId).style.width=(boxes.length?(chk/boxes.length*100):0)+'%';
+  }
+  ul.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')){e.target.closest('li').classList.toggle('done',e.target.checked);upd();}});
+  upd();
+}
+// Link all weekly lists to same progress bar
+const wLists=['cl-rw-1','cl-rw-2'];
+function buildWeeklyProgress(){
+  const containers=wLists.map(id=>document.getElementById(id)).filter(Boolean);
+  function upd(){
+    let total=0,chk=0;
+    containers.forEach(ul=>{const boxes=ul.querySelectorAll('input[type=checkbox]');total+=boxes.length;chk+=ul.querySelectorAll('input[type=checkbox]:checked').length;});
+    document.getElementById('pt-rw').textContent=chk+'/'+total;
+    document.getElementById('pf-rw').style.width=(total?(chk/total*100):0)+'%';
+  }
+  containers.forEach(ul=>ul.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')){e.target.closest('li').classList.toggle('done',e.target.checked);upd();}}));
+  upd();
+}
+buildWeeklyProgress();
+
+function buildMonthlyProgress(){
+  const lists=['cl-rm','cl-rm2'];
+  const containers=lists.map(id=>document.getElementById(id)).filter(Boolean);
+  function upd(){let t=0,c=0;containers.forEach(ul=>{const b=ul.querySelectorAll('input');t+=b.length;c+=ul.querySelectorAll('input:checked').length;});document.getElementById('pt-rm').textContent=c+'/'+t;document.getElementById('pf-rm').style.width=(t?(c/t*100):0)+'%';}
+  containers.forEach(ul=>ul.addEventListener('change',e=>{if(e.target.matches('input')){e.target.closest('li').classList.toggle('done',e.target.checked);upd();}})); upd();
+}
+buildMonthlyProgress();
+
+function buildQProgress(){
+  const lists=['cl-rq','cl-rq2'];
+  const containers=lists.map(id=>document.getElementById(id)).filter(Boolean);
+  function upd(){let t=0,c=0;containers.forEach(ul=>{const b=ul.querySelectorAll('input');t+=b.length;c+=ul.querySelectorAll('input:checked').length;});document.getElementById('pt-rq').textContent=c+'/'+t;document.getElementById('pf-rq').style.width=(t?(c/t*100):0)+'%';}
+  containers.forEach(ul=>ul.addEventListener('change',e=>{if(e.target.matches('input')){e.target.closest('li').classList.toggle('done',e.target.checked);upd();}})); upd();
+}
+buildQProgress();
+
+function buildYProgress(){
+  const lists=['cl-ry','cl-ry2'];
+  const containers=lists.map(id=>document.getElementById(id)).filter(Boolean);
+  function upd(){let t=0,c=0;containers.forEach(ul=>{const b=ul.querySelectorAll('input');t+=b.length;c+=ul.querySelectorAll('input:checked').length;});document.getElementById('pt-ry').textContent=c+'/'+t;document.getElementById('pf-ry').style.width=(t?(c/t*100):0)+'%';}
+  containers.forEach(ul=>ul.addEventListener('change',e=>{if(e.target.matches('input')){e.target.closest('li').classList.toggle('done',e.target.checked);upd();}})); upd();
+}
+buildYProgress();
+
+// COPY CODE
+function cp(code){
+  navigator.clipboard.writeText(code).catch(()=>{});
+  const t=document.getElementById('toast');
+  t.textContent='"'+code+'" disalin!';t.style.opacity='1';
+  setTimeout(()=>{t.style.opacity='0';},1800);
+}
+
+// FRED DATA
+const FRED=[
+  {code:'WALCL',name:'Fed Balance Sheet Total Assets',cat:'liq',catL:'Likuiditas',tier:'t1',tierL:'Tier 1',freq:'Weekly',dir:'↑ Bull',corr:'BTC, M2, S&P, Gold'},
+  {code:'WTREGEN',name:'Treasury General Account (TGA)',cat:'liq',catL:'Likuiditas',tier:'t1',tierL:'Tier 1',freq:'Weekly',dir:'↓ Bull (turun=inject)',corr:'Net Liquidity, BTC, S&P'},
+  {code:'RRPONTSYD',name:'Overnight Reverse Repo (ON RRP)',cat:'liq',catL:'Likuiditas',tier:'t1',tierL:'Tier 1',freq:'Daily',dir:'↓ Bull (turun=risk-on)',corr:'Net Liquidity, MMF, BTC'},
+  {code:'M2SL',name:'M2 Money Supply US',cat:'liq',catL:'Likuiditas',tier:'t1',tierL:'Tier 1',freq:'Weekly',dir:'↑ Bull',corr:'BTC, S&P, CPI, Gold'},
+  {code:'WM2NS',name:'M2 Money Supply (Not Seasonally Adj)',cat:'liq',catL:'Likuiditas',tier:'t1',tierL:'Tier 1',freq:'Weekly',dir:'↑ Bull',corr:'BTC, Global M2'},
+  {code:'WRMFSL',name:'Money Market Fund Total Assets',cat:'liq',catL:'Likuiditas',tier:'t1',tierL:'Tier 1',freq:'Weekly',dir:'↓ Bull (outflow=market)',corr:'BTC, S&P, Rate cuts'},
+  {code:'BOGMBASE',name:'Monetary Base Total',cat:'liq',catL:'Likuiditas',tier:'t1',tierL:'Tier 1',freq:'Biweekly',dir:'↑ Bull',corr:'M2, BTC, Gold'},
+  {code:'RESBALNS',name:'Reserve Balances at Fed',cat:'liq',catL:'Likuiditas',tier:'t2',tierL:'Tier 2',freq:'Weekly',dir:'↑ Bull (sistem likuid)',corr:'SOFR, Net Liquidity'},
+  {code:'DFII10',name:'10-Year TIPS Real Yield',cat:'rate',catL:'Rates',tier:'t1',tierL:'Tier 1',freq:'Daily',dir:'↓ Bull (turun=sangat bullish)',corr:'BTC, Gold, DXY, Silver'},
+  {code:'T10YIE',name:'10-Year Breakeven Inflation',cat:'rate',catL:'Rates',tier:'t1',tierL:'Tier 1',freq:'Daily',dir:'↑ Bull',corr:'BTC, Gold, CPI, TIPS'},
+  {code:'DGS10',name:'10-Year Treasury Yield',cat:'rate',catL:'Rates',tier:'t1',tierL:'Tier 1',freq:'Daily',dir:'↑ Bear (naik=bearish)',corr:'BTC, Nasdaq, Gold, DXY'},
+  {code:'DGS2',name:'2-Year Treasury Yield',cat:'rate',catL:'Rates',tier:'t2',tierL:'Tier 2',freq:'Daily',dir:'↑ Bear',corr:'Fed Funds, Yield Curve'},
+  {code:'DGS30',name:'30-Year Treasury Yield',cat:'rate',catL:'Rates',tier:'t2',tierL:'Tier 2',freq:'Daily',dir:'↑ Bear',corr:'Inflation LT, Fiscal'},
+  {code:'T10Y2Y',name:'10Y-2Y Yield Curve Spread',cat:'rate',catL:'Rates',tier:'t2',tierL:'Tier 2',freq:'Daily',dir:'Negatif=resesi signal',corr:'Recession, BTC cycle'},
+  {code:'T10Y3M',name:'10Y-3M Yield Curve (Fed preferred)',cat:'rate',catL:'Rates',tier:'t2',tierL:'Tier 2',freq:'Daily',dir:'Negatif=resesi signal',corr:'Fed recession model'},
+  {code:'FEDFUNDS',name:'Effective Federal Funds Rate',cat:'rate',catL:'Rates',tier:'t2',tierL:'Tier 2',freq:'Monthly',dir:'↓ Bull',corr:'BTC, S&P, DXY, Gold'},
+  {code:'SOFR',name:'Secured Overnight Financing Rate',cat:'rate',catL:'Rates',tier:'t2',tierL:'Tier 2',freq:'Daily',dir:'SOFR-IORB spread=stress meter',corr:'IORB, Bank stress'},
+  {code:'IORB',name:'Interest on Reserve Balances',cat:'rate',catL:'Rates',tier:'t2',tierL:'Tier 2',freq:'Daily',dir:'The Ceiling rate',corr:'SOFR, Fed Funds'},
+  {code:'T5YIE',name:'5-Year Breakeven Inflation',cat:'infl',catL:'Inflasi',tier:'t2',tierL:'Tier 2',freq:'Daily',dir:'↑ Bull',corr:'T10YIE, CPI, BTC'},
+  {code:'T5YIFR',name:'5Y-5Y Forward Inflation',cat:'infl',catL:'Inflasi',tier:'t2',tierL:'Tier 2',freq:'Daily',dir:'Fed credibility gauge',corr:'T10YIE, BTC narrative'},
+  {code:'CPIAUCSL',name:'CPI All Urban Consumers',cat:'infl',catL:'Inflasi',tier:'t3',tierL:'Tier 3',freq:'Monthly',dir:'Kontekstual',corr:'Fed policy, FOMC'},
+  {code:'CPILFESL',name:'Core CPI ex Food & Energy',cat:'infl',catL:'Inflasi',tier:'t3',tierL:'Tier 3',freq:'Monthly',dir:'Fed hawkish/dovish',corr:'Fed Funds, FOMC'},
+  {code:'PCEPILFE',name:'Core PCE (Fed target metric)',cat:'infl',catL:'Inflasi',tier:'t3',tierL:'Tier 3',freq:'Monthly',dir:'Target = 2%',corr:'FOMC decision, pivot timing'},
+  {code:'PPIFIS',name:'PPI Final Demand',cat:'infl',catL:'Inflasi',tier:'t3',tierL:'Tier 3',freq:'Monthly',dir:'Leading CPI 1-3 bln',corr:'CPI, Supply chain'},
+  {code:'MICH',name:'Michigan Inflation Expectations 1Y',cat:'infl',catL:'Inflasi',tier:'t2',tierL:'Tier 2',freq:'Monthly',dir:'Stagflasi signal jika naik+unemp turun',corr:'Fed credibility, UMCSENT'},
+  {code:'BAMLH0A0HYM2',name:'High Yield Credit Spread (OAS)',cat:'credit',catL:'Kredit',tier:'t1',tierL:'Tier 1',freq:'Daily',dir:'↓ Bull (sempit=risk-on)',corr:'BTC, S&P, VIX, Risk'},
+  {code:'BAMLC0A0CM',name:'Investment Grade Credit Spread',cat:'credit',catL:'Kredit',tier:'t2',tierL:'Tier 2',freq:'Daily',dir:'↓ Bull',corr:'HY Spread, S&P, BTC'},
+  {code:'STLFSI2',name:'St Louis Financial Stress Index',cat:'credit',catL:'Kredit',tier:'t2',tierL:'Tier 2',freq:'Weekly',dir:'↓ Bull (negatif=normal)',corr:'VIX, HY, BTC'},
+  {code:'TOTBKCR',name:'Total Bank Credit',cat:'credit',catL:'Kredit',tier:'t2',tierL:'Tier 2',freq:'Weekly',dir:'↑ Bull (kredit ekspansi)',corr:'M2, S&P, BTC, GDP'},
+  {code:'DRCCLACBS',name:'Credit Card Delinquency Rate',cat:'credit',catL:'Kredit',tier:'t3',tierL:'Tier 3',freq:'Quarterly',dir:'↑=Consumer stress → Fed cut',corr:'Fed pivot, PCE, BTC med'},
+  {code:'DTWEXBGS',name:'Real Broad Dollar TWI',cat:'global',catL:'Global',tier:'t1',tierL:'Tier 1',freq:'Weekly',dir:'↓ Bull (melemah=global risk-on)',corr:'BTC, Gold, EM, Global M2'},
+  {code:'IRLTLT01JPM156N',name:'Japan Long-Term Interest Rate',cat:'global',catL:'Global',tier:'t2',tierL:'Tier 2',freq:'Monthly',dir:'↑=Carry trade unwind risk',corr:'JPY, BTC, Nikkei, Global'},
+  {code:'GFDEBTN',name:'Federal Debt Total Public',cat:'global',catL:'Global',tier:'t3',tierL:'Tier 3',freq:'Quarterly',dir:'↑=Structural bullish BTC narrative',corr:'Twin deficit, BTC LT'},
+  {code:'BOPGSTB',name:'Trade Balance Goods & Services',cat:'global',catL:'Global',tier:'t3',tierL:'Tier 3',freq:'Monthly',dir:'Defisit melebar=DXY lemah=BTC bullish LT',corr:'DXY TWI, Twin deficit'},
+  {code:'UMCSENT',name:'UMich Consumer Sentiment',cat:'global',catL:'Sentiment',tier:'t2',tierL:'Tier 2',freq:'Monthly',dir:'↓ Bear (turun=stress)',corr:'PCE, BTC medium, S&P'},
+  {code:'VIXCLS',name:'CBOE VIX Fear Index',cat:'global',catL:'Sentiment',tier:'t2',tierL:'Tier 2',freq:'Daily',dir:'↓ Bull (turun=risk-on)',corr:'BTC, S&P, HY, Global'},
+  {code:'PAYEMS',name:'Non-Farm Payrolls (NFP)',cat:'labor',catL:'Labor',tier:'tx',tierL:'⚠ Jangan Langsung',freq:'Monthly',dir:'Sering direvisi. Pakai untuk Fed signal saja.',corr:'Fed policy, NOT BTC direct'},
+  {code:'UNRATE',name:'Unemployment Rate',cat:'labor',catL:'Labor',tier:'tx',tierL:'⚠ Jangan Langsung',freq:'Monthly',dir:'Lagging indicator.',corr:'Fed policy, NOT BTC direct'},
+  {code:'CIVPART',name:'Labor Force Participation Rate',cat:'labor',catL:'Labor',tier:'tx',tierL:'⚠ Jangan Langsung',freq:'Monthly',dir:'Struktural saja. Efek ke BTC dalam tahun.',corr:'Fiscal, NOT BTC price'},
+  {code:'JTSJOL',name:'JOLTS Job Openings',cat:'labor',catL:'Labor',tier:'t3',tierL:'Tier 3',freq:'Monthly',dir:'Turun=Fed cut lebih cepat',corr:'Fed policy, NFP'},
+  {code:'ICSA',name:'Initial Jobless Claims',cat:'labor',catL:'Labor',tier:'t2',tierL:'Tier 2',freq:'Weekly',dir:'↑=Fed tertekan cut=medium bullish BTC',corr:'Fed policy, Labor market'},
+  {code:'GDP',name:'Gross Domestic Product',cat:'labor',catL:'Real Economy',tier:'tx',tierL:'⚠ Jangan Langsung',freq:'Quarterly',dir:'Headline tidak berguna. Gunakan komposisi.',corr:'GDP components, NOT BTC direct'},
+  {code:'NAPM',name:'ISM Manufacturing PMI',cat:'global',catL:'Real Economy',tier:'t2',tierL:'Tier 2',freq:'Monthly',dir:'Above 50=Bull, Below 50=Bear',corr:'BTC cycle, Manufacturing Index'},
+];
+
+let fredFilter='all', fredSearch='';
+function renderFred(){
+  const tbody=document.getElementById('fred-tbody');
+  let items=FRED.filter(d=>{
+    const ms=fredSearch.toLowerCase();
+    const matchS=!ms||d.code.toLowerCase().includes(ms)||d.name.toLowerCase().includes(ms)||d.catL.toLowerCase().includes(ms)||d.dir.toLowerCase().includes(ms)||d.corr.toLowerCase().includes(ms);
+    const matchF=fredFilter==='all'||(fredFilter==='t1'&&d.tier==='t1')||(fredFilter==='t2'&&d.tier==='t2')||(fredFilter==='t3'&&d.tier==='t3')||(fredFilter==='tx'&&d.tier==='tx')||d.cat===fredFilter;
+    return matchS&&matchF;
+  });
+  document.getElementById('fcnt').textContent='Menampilkan '+items.length+' dari '+FRED.length+' indikator';
+  tbody.innerHTML=items.map(d=>'<tr><td><span class="fcode" onclick="cp(\''+d.code+'\')" title="klik copy">'+d.code+'</span></td><td style="max-width:200px;font-size:12px">'+d.name+'</td><td><span style="font-size:11px;color:var(--td)">'+d.catL+'</span></td><td><span class="badge '+d.tier+'">'+d.tierL+'</span></td><td class="mono">'+d.freq+'</td><td style="font-size:11px">'+d.dir+'</td><td style="font-size:11px;color:var(--td)">'+d.corr+'</td></tr>').join('');
+}
+function filterFred(){fredSearch=document.getElementById('fred-search').value;renderFred();}
+function setFt(f,btn){fredFilter=f;document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderFred();}
+renderFred();
+</script>
+</body>
+</html>
